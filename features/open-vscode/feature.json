@@ -1,0 +1,28 @@
+{
+  "id": "open-vscode",
+  "name": "Open VSCode Here",
+  "description": "Open the selected folder in Visual Studio Code.",
+  "platforms": [
+    "macos",
+    "windows"
+  ],
+  "category": "Developer",
+  "requires": {
+    "macos": [
+      "app:Visual Studio Code"
+    ],
+    "windows": [
+      "command:code"
+    ]
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "Open VSCode Here",
+    "script": "target=\"${1:-$PWD}\"\nif [ -f \"$target\" ]; then\n  target=\"$(dirname \"$target\")\"\nfi\nopen -a \"Visual Studio Code\" \"$target\"\n"
+  },
+  "windows": {
+    "type": "registry-context-menu",
+    "scope": "DirectoryBackground",
+    "command": "cmd.exe /c code \"%V\""
+  }
+}

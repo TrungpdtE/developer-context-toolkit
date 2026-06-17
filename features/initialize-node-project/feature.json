@@ -1,0 +1,24 @@
+{
+  "id": "initialize-node-project",
+  "name": "Initialize Node Project",
+  "description": "Create a Node package.json.",
+  "platforms": [
+    "macos",
+    "windows"
+  ],
+  "category": "Developer",
+  "requires": {
+    "macos": [],
+    "windows": []
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "Initialize Node Project",
+    "script": "target=\"${1:-$PWD}\"\nif [ -f \"$target\" ]; then\n  target=\"$(dirname \"$target\")\"\nfi\nif command -v npm >/dev/null 2>&1; then (cd \"$target\" && npm init -y); else printf \"{\\\"name\\\":\\\"app\\\",\\\"version\\\":\\\"0.1.0\\\"}\\n\" >\"$target/package.json\"; fi\n"
+  },
+  "windows": {
+    "type": "registry-context-menu",
+    "scope": "DirectoryBackground",
+    "command": "powershell.exe -NoProfile -Command \"if (Get-Command npm -ErrorAction SilentlyContinue) { Push-Location \\\"%V\\\"; npm init -y; Pop-Location } else { Set-Content -Path \\\"%V\\package.json\\\" -Value '{\\\"name\\\":\\\"app\\\",\\\"version\\\":\\\"0.1.0\\\"}' }\""
+  }
+}

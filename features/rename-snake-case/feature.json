@@ -1,0 +1,24 @@
+{
+  "id": "rename-snake-case",
+  "name": "Rename Snake Case",
+  "description": "Rename selected files to snake_case.",
+  "platforms": [
+    "macos",
+    "windows"
+  ],
+  "category": "Files",
+  "requires": {
+    "macos": [],
+    "windows": []
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "Rename Snake Case",
+    "script": "for item in \"$@\"; do dir=\"$(dirname \"$item\")\"; base=\"$(basename \"$item\" | tr \"[:upper:] \" \"[:lower:]_\")\"; mv \"$item\" \"$dir/$base\"; done\n"
+  },
+  "windows": {
+    "type": "registry-context-menu",
+    "scope": "DirectoryBackground",
+    "command": "powershell.exe -NoProfile -Command \"Get-ChildItem \\\"%V\\\" | ForEach-Object { Rename-Item $_.FullName ($_.Name.ToLower().Replace(' ','_')) }\""
+  }
+}

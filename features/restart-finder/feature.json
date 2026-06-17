@@ -1,0 +1,17 @@
+{
+  "id": "restart-finder",
+  "name": "Restart Finder",
+  "description": "Restart Finder.",
+  "platforms": [
+    "macos"
+  ],
+  "category": "macOS",
+  "requires": {
+    "macos": []
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "Restart Finder",
+    "script": "killall Finder\n"
+  }
+}

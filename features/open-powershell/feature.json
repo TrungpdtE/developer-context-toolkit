@@ -1,0 +1,17 @@
+{
+  "id": "open-powershell",
+  "name": "Open PowerShell Here",
+  "description": "Open PowerShell in the selected folder.",
+  "platforms": [
+    "windows"
+  ],
+  "category": "Windows",
+  "requires": {
+    "windows": []
+  },
+  "windows": {
+    "type": "registry-context-menu",
+    "scope": "DirectoryBackground",
+    "command": "powershell.exe -NoExit -Command \"Set-Location -LiteralPath \\\"%V\\\"\""
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "rename-camel-case",
+  "name": "Rename Camel Case",
+  "description": "Rename selected files to a simple camelCase form.",
+  "platforms": [
+    "macos",
+    "windows"
+  ],
+  "category": "Files",
+  "requires": {
+    "macos": [],
+    "windows": []
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "Rename Camel Case",
+    "script": "for item in \"$@\"; do dir=\"$(dirname \"$item\")\"; base=\"$(basename \"$item\" | sed -E \"s/[^A-Za-z0-9]+/ /g\" | awk '{for(i=1;i<=NF;i++){w=tolower($i); if(i==1) printf w; else printf toupper(substr(w,1,1)) substr(w,2)}} END{print \"\"}')\"; mv \"$item\" \"$dir/$base\"; done\n"
+  },
+  "windows": {
+    "type": "registry-context-menu",
+    "scope": "DirectoryBackground",
+    "command": "powershell.exe -NoProfile -Command \"Get-ChildItem \\\"%V\\\" | ForEach-Object { $parts=$_.BaseName -split '[^A-Za-z0-9]'; $name=$parts[0].ToLower()+(($parts[1..($parts.Length-1)]|ForEach-Object{$_.Substring(0,1).ToUpper()+$_.Substring(1).ToLower()}) -join '')+$_.Extension; Rename-Item $_.FullName $name }\""
+  }
+}

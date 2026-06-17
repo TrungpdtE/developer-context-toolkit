@@ -1,0 +1,17 @@
+{
+  "id": "create-pdf",
+  "name": "Create PDF",
+  "description": "Create a PDF from selected images.",
+  "platforms": [
+    "macos"
+  ],
+  "category": "Images",
+  "requires": {
+    "macos": []
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "Create PDF",
+    "script": "out=\"$(dirname \"${1:-$PWD}\")/images-$(date +%Y%m%d-%H%M%S).pdf\"; /System/Library/Automator/Combine\\ PDF\\ Pages.action/Contents/Resources/join.py -o \"$out\" \"$@\" 2>/dev/null || true\n"
+  }
+}

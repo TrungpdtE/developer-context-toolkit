@@ -1,0 +1,24 @@
+{
+  "id": "compress-folder",
+  "name": "Compress Folder",
+  "description": "Create a zip archive.",
+  "platforms": [
+    "macos",
+    "windows"
+  ],
+  "category": "Files",
+  "requires": {
+    "macos": [],
+    "windows": []
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "Compress Folder",
+    "script": "for item in \"$@\"; do parent=\"$(dirname \"$item\")\"; name=\"$(basename \"$item\")\"; (cd \"$parent\" && zip -r \"$name.zip\" \"$name\"); done\n"
+  },
+  "windows": {
+    "type": "registry-context-menu",
+    "scope": "DirectoryBackground",
+    "command": "powershell.exe -NoProfile -Command \"Compress-Archive -LiteralPath \\\"%V\\\" -DestinationPath \\\"%V.zip\\\" -Force\""
+  }
+}

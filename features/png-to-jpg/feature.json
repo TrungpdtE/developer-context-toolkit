@@ -1,0 +1,17 @@
+{
+  "id": "png-to-jpg",
+  "name": "PNG to JPG",
+  "description": "Convert PNG images to JPG.",
+  "platforms": [
+    "macos"
+  ],
+  "category": "Images",
+  "requires": {
+    "macos": []
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "PNG to JPG",
+    "script": "for item in \"$@\"; do case \"$item\" in *.png|*.PNG) sips -s format jpeg \"$item\" --out \"${item%.*}.jpg\" >/dev/null ;; esac; done\n"
+  }
+}

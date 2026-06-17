@@ -1,0 +1,24 @@
+{
+  "id": "duplicate-as-backup",
+  "name": "Duplicate As Backup",
+  "description": "Duplicate selected items with a timestamped backup suffix.",
+  "platforms": [
+    "macos",
+    "windows"
+  ],
+  "category": "Files",
+  "requires": {
+    "macos": [],
+    "windows": []
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "Duplicate As Backup",
+    "script": "stamp=\"$(date +%Y%m%d-%H%M%S)\"; for item in \"$@\"; do cp -R \"$item\" \"$item.backup-$stamp\"; done\n"
+  },
+  "windows": {
+    "type": "registry-context-menu",
+    "scope": "File",
+    "command": "powershell.exe -NoProfile -Command \"$s=Get-Date -Format yyyyMMdd-HHmmss; Copy-Item -LiteralPath \\\"%1\\\" -Destination \\\"%1.backup-$s\\\" -Recurse\""
+  }
+}

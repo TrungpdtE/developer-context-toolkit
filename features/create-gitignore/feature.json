@@ -1,0 +1,24 @@
+{
+  "id": "create-gitignore",
+  "name": "Create .gitignore",
+  "description": "Create a practical default .gitignore.",
+  "platforms": [
+    "macos",
+    "windows"
+  ],
+  "category": "Developer",
+  "requires": {
+    "macos": [],
+    "windows": []
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "Create .gitignore",
+    "script": "target=\"${1:-$PWD}\"\nif [ -f \"$target\" ]; then\n  target=\"$(dirname \"$target\")\"\nfi\nprintf \".DS_Store\\nnode_modules/\\n.venv/\\n.env\\ndist/\\nbuild/\\n\" >\"$target/.gitignore\"\n"
+  },
+  "windows": {
+    "type": "registry-context-menu",
+    "scope": "DirectoryBackground",
+    "command": "powershell.exe -NoProfile -Command \"Set-Content -Path \\\"%V\\.gitignore\\\" -Value \\\".DS_Store`nnode_modules/`n.venv/`n.env`ndist/`nbuild/\\\"\""
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "docker-compose-up",
+  "name": "Docker Compose Up",
+  "description": "Run docker compose up -d in the selected folder.",
+  "platforms": [
+    "macos",
+    "windows"
+  ],
+  "category": "Docker",
+  "requires": {
+    "macos": [
+      "command:docker"
+    ],
+    "windows": [
+      "command:docker"
+    ]
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "Docker Compose Up",
+    "script": "target=\"${1:-$PWD}\"\nif [ -f \"$target\" ]; then\n  target=\"$(dirname \"$target\")\"\nfi\n(cd \"$target\" && docker compose up -d)\n"
+  },
+  "windows": {
+    "type": "registry-context-menu",
+    "scope": "DirectoryBackground",
+    "command": "cmd.exe /c cd /d \"%V\" && docker compose up -d"
+  }
+}

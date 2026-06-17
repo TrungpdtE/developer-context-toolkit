@@ -1,0 +1,24 @@
+{
+  "id": "extract-zip",
+  "name": "Extract ZIP",
+  "description": "Extract zip archives.",
+  "platforms": [
+    "macos",
+    "windows"
+  ],
+  "category": "Files",
+  "requires": {
+    "macos": [],
+    "windows": []
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "Extract ZIP",
+    "script": "for item in \"$@\"; do case \"$item\" in *.zip) unzip -q \"$item\" -d \"$(dirname \"$item\")\" ;; esac; done\n"
+  },
+  "windows": {
+    "type": "registry-context-menu",
+    "scope": "File",
+    "command": "powershell.exe -NoProfile -Command \"Expand-Archive -LiteralPath \\\"%1\\\" -DestinationPath (Split-Path \\\"%1\\\") -Force\""
+  }
+}

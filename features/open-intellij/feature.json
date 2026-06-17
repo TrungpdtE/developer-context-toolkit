@@ -1,0 +1,26 @@
+{
+  "id": "open-intellij",
+  "name": "Open IntelliJ Here",
+  "description": "Open the selected folder in IntelliJ IDEA.",
+  "platforms": [
+    "macos",
+    "windows"
+  ],
+  "category": "Developer",
+  "requires": {
+    "macos": [
+      "app:IntelliJ IDEA"
+    ],
+    "windows": []
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "Open IntelliJ Here",
+    "script": "target=\"${1:-$PWD}\"\nif [ -f \"$target\" ]; then\n  target=\"$(dirname \"$target\")\"\nfi\nopen -a \"IntelliJ IDEA\" \"$target\"\n"
+  },
+  "windows": {
+    "type": "registry-context-menu",
+    "scope": "DirectoryBackground",
+    "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -Command \"Start-Process idea64.exe -ArgumentList \\\"%V\\\"\""
+  }
+}

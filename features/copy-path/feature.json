@@ -1,0 +1,24 @@
+{
+  "id": "copy-path",
+  "name": "Copy Path",
+  "description": "Copy the selected item path.",
+  "platforms": [
+    "macos",
+    "windows"
+  ],
+  "category": "Clipboard",
+  "requires": {
+    "macos": [],
+    "windows": []
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "Copy Path",
+    "script": "printf \"%s\\n\" \"$@\" | pbcopy\n"
+  },
+  "windows": {
+    "type": "registry-context-menu",
+    "scope": "DirectoryBackground",
+    "command": "powershell.exe -NoProfile -Command \"Set-Clipboard -Value \\\"%V\\\"\""
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "open-iterm",
+  "name": "Open iTerm Here",
+  "description": "Open iTerm in the selected folder.",
+  "platforms": [
+    "macos"
+  ],
+  "category": "Terminal",
+  "requires": {
+    "macos": [
+      "app:iTerm"
+    ]
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "Open iTerm Here",
+    "script": "target=\"${1:-$PWD}\"\nif [ -f \"$target\" ]; then\n  target=\"$(dirname \"$target\")\"\nfi\nopen -a iTerm \"$target\"\n"
+  }
+}

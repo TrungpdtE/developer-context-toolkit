@@ -1,0 +1,24 @@
+{
+  "id": "create-readme",
+  "name": "Create README",
+  "description": "Create a starter README.md.",
+  "platforms": [
+    "macos",
+    "windows"
+  ],
+  "category": "Developer",
+  "requires": {
+    "macos": [],
+    "windows": []
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "Create README",
+    "script": "target=\"${1:-$PWD}\"\nif [ -f \"$target\" ]; then\n  target=\"$(dirname \"$target\")\"\nfi\n\nname=\"$(basename \"$target\")\"\ncat >\"$target/README.md\" <<EOF\n# $name\n\n## Overview\n\n## Usage\nEOF\n"
+  },
+  "windows": {
+    "type": "registry-context-menu",
+    "scope": "DirectoryBackground",
+    "command": "powershell.exe -NoProfile -Command \"$n=Split-Path -Leaf \\\"%V\\\"; Set-Content -Path \\\"%V\\README.md\\\" -Value \\\"# $n`n`n## Overview`n`n## Usage\\\"\""
+  }
+}

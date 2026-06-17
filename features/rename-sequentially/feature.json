@@ -1,0 +1,24 @@
+{
+  "id": "rename-sequentially",
+  "name": "Rename Sequentially",
+  "description": "Rename selected files sequentially.",
+  "platforms": [
+    "macos",
+    "windows"
+  ],
+  "category": "Files",
+  "requires": {
+    "macos": [],
+    "windows": []
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "Rename Sequentially",
+    "script": "i=1; for item in \"$@\"; do dir=\"$(dirname \"$item\")\"; ext=\"${item##*.}\"; mv \"$item\" \"$dir/file-$(printf \"%03d\" \"$i\").$ext\"; i=$((i+1)); done\n"
+  },
+  "windows": {
+    "type": "registry-context-menu",
+    "scope": "DirectoryBackground",
+    "command": "powershell.exe -NoProfile -Command \"$i=1; Get-ChildItem \\\"%V\\\" -File | ForEach-Object { Rename-Item $_.FullName ('file-{0:D3}{1}' -f $i,$_.Extension); $i++ }\""
+  }
+}

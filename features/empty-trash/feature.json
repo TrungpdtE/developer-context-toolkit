@@ -1,0 +1,17 @@
+{
+  "id": "empty-trash",
+  "name": "Empty Trash",
+  "description": "Empty the user's Trash.",
+  "platforms": [
+    "macos"
+  ],
+  "category": "macOS",
+  "requires": {
+    "macos": []
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "Empty Trash",
+    "script": "osascript -e 'tell application \"Finder\" to empty trash'\n"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "copy-md5",
+  "name": "Copy MD5",
+  "description": "Copy MD5 hashes for selected files.",
+  "platforms": [
+    "macos",
+    "windows"
+  ],
+  "category": "Clipboard",
+  "requires": {
+    "macos": [],
+    "windows": []
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "Copy MD5",
+    "script": "md5 -r \"$@\" | pbcopy\n"
+  },
+  "windows": {
+    "type": "registry-context-menu",
+    "scope": "File",
+    "command": "powershell.exe -NoProfile -Command \"Get-FileHash -Algorithm MD5 -LiteralPath \\\"%1\\\" | Select-Object -ExpandProperty Hash | Set-Clipboard\""
+  }
+}

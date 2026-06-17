@@ -1,0 +1,19 @@
+{
+  "id": "open-ghostty",
+  "name": "Open Ghostty Here",
+  "description": "Open Ghostty in the selected folder.",
+  "platforms": [
+    "macos"
+  ],
+  "category": "Terminal",
+  "requires": {
+    "macos": [
+      "app:Ghostty"
+    ]
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "Open Ghostty Here",
+    "script": "target=\"${1:-$PWD}\"\nif [ -f \"$target\" ]; then\n  target=\"$(dirname \"$target\")\"\nfi\nopen -a Ghostty \"$target\"\n"
+  }
+}

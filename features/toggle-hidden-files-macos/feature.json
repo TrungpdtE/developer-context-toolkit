@@ -1,0 +1,17 @@
+{
+  "id": "toggle-hidden-files-macos",
+  "name": "Toggle Hidden Files",
+  "description": "Toggle hidden file visibility in Finder.",
+  "platforms": [
+    "macos"
+  ],
+  "category": "macOS",
+  "requires": {
+    "macos": []
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "Toggle Hidden Files",
+    "script": "current=\"$(defaults read com.apple.finder AppleShowAllFiles 2>/dev/null || printf false)\"; if [ \"$current\" = \"true\" ] || [ \"$current\" = \"1\" ]; then defaults write com.apple.finder AppleShowAllFiles -bool false; else defaults write com.apple.finder AppleShowAllFiles -bool true; fi; killall Finder\n"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "archive-folder",
+  "name": "Archive Folder",
+  "description": "Move selected items into an Archive folder.",
+  "platforms": [
+    "macos",
+    "windows"
+  ],
+  "category": "Productivity",
+  "requires": {
+    "macos": [],
+    "windows": []
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "Archive Folder",
+    "script": "for item in \"$@\"; do dir=\"$(dirname \"$item\")\"; mkdir -p \"$dir/Archive\"; mv \"$item\" \"$dir/Archive/\"; done\n"
+  },
+  "windows": {
+    "type": "registry-context-menu",
+    "scope": "DirectoryBackground",
+    "command": "powershell.exe -NoProfile -Command \"$a=Join-Path \\\"%V\\\" Archive; New-Item -ItemType Directory -Force -Path $a; Get-ChildItem \\\"%V\\\" | Move-Item -Destination $a\""
+  }
+}

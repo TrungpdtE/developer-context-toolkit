@@ -1,0 +1,17 @@
+{
+  "id": "merge-pdf",
+  "name": "Merge PDF",
+  "description": "Merge selected PDFs.",
+  "platforms": [
+    "macos"
+  ],
+  "category": "Images",
+  "requires": {
+    "macos": []
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "Merge PDF",
+    "script": "out=\"$(dirname \"${1:-$PWD}\")/merged-$(date +%Y%m%d-%H%M%S).pdf\"; /System/Library/Automator/Combine\\ PDF\\ Pages.action/Contents/Resources/join.py -o \"$out\" \"$@\" 2>/dev/null || true\n"
+  }
+}

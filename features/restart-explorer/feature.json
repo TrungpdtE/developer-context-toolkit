@@ -1,0 +1,17 @@
+{
+  "id": "restart-explorer",
+  "name": "Restart Explorer",
+  "description": "Restart Windows Explorer.",
+  "platforms": [
+    "windows"
+  ],
+  "category": "Windows",
+  "requires": {
+    "windows": []
+  },
+  "windows": {
+    "type": "registry-context-menu",
+    "scope": "Desktop",
+    "command": "powershell.exe -NoProfile -Command \"Stop-Process -Name explorer -Force; Start-Process explorer\""
+  }
+}

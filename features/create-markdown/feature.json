@@ -1,0 +1,24 @@
+{
+  "id": "create-markdown",
+  "name": "Create Markdown",
+  "description": "Create a Markdown file.",
+  "platforms": [
+    "macos",
+    "windows"
+  ],
+  "category": "Files",
+  "requires": {
+    "macos": [],
+    "windows": []
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "Create Markdown",
+    "script": "target=\"${1:-$PWD}\"\nif [ -f \"$target\" ]; then\n  target=\"$(dirname \"$target\")\"\nfi\nprintf \"# Untitled\\n\" >\"$target/untitled.md\"\n"
+  },
+  "windows": {
+    "type": "registry-context-menu",
+    "scope": "DirectoryBackground",
+    "command": "powershell.exe -NoProfile -Command \"Set-Content -Path \\\"%V\\untitled.md\\\" -Value \\\"# Untitled\\\"\""
+  }
+}

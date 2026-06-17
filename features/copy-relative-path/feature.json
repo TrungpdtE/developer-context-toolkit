@@ -1,0 +1,24 @@
+{
+  "id": "copy-relative-path",
+  "name": "Copy Relative Path",
+  "description": "Copy selected paths relative to the current git root when available.",
+  "platforms": [
+    "macos",
+    "windows"
+  ],
+  "category": "Clipboard",
+  "requires": {
+    "macos": [],
+    "windows": []
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "Copy Relative Path",
+    "script": "base=\"$(git -C \"$(dirname \"${1:-$PWD}\")\" rev-parse --show-toplevel 2>/dev/null || pwd)\"\nfor item in \"$@\"; do\n  case \"$item\" in\n    \"$base\"/*) printf '%s\\n' \"${item#$base/}\" ;;\n    *) printf '%s\\n' \"$item\" ;;\n  esac\ndone | pbcopy\n"
+  },
+  "windows": {
+    "type": "registry-context-menu",
+    "scope": "DirectoryBackground",
+    "command": "powershell.exe -NoProfile -Command \"$p=\\\"%V\\\"; try {$root=(git -C $p rev-parse --show-toplevel)} catch {$root=(Get-Location).Path}; Set-Clipboard -Value ([IO.Path]::GetRelativePath($root,$p))\""
+  }
+}

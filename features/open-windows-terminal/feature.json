@@ -1,0 +1,19 @@
+{
+  "id": "open-windows-terminal",
+  "name": "Open Windows Terminal Here",
+  "description": "Open Windows Terminal in the selected folder.",
+  "platforms": [
+    "windows"
+  ],
+  "category": "Windows",
+  "requires": {
+    "windows": [
+      "command:wt"
+    ]
+  },
+  "windows": {
+    "type": "registry-context-menu",
+    "scope": "DirectoryBackground",
+    "command": "wt.exe -d \"%V\""
+  }
+}

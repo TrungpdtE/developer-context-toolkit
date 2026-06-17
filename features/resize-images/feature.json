@@ -1,0 +1,17 @@
+{
+  "id": "resize-images",
+  "name": "Resize Images",
+  "description": "Create 1200px-wide image copies.",
+  "platforms": [
+    "macos"
+  ],
+  "category": "Images",
+  "requires": {
+    "macos": []
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "Resize Images",
+    "script": "for item in \"$@\"; do sips --resampleWidth 1200 \"$item\" --out \"${item%.*}-1200.${item##*.}\" >/dev/null; done\n"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "open-terminal",
+  "name": "Open Terminal Here",
+  "description": "Open the platform terminal in the selected folder.",
+  "platforms": [
+    "macos",
+    "windows"
+  ],
+  "category": "Terminal",
+  "requires": {
+    "macos": [],
+    "windows": []
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "Open Terminal Here",
+    "script": "target=\"${1:-$PWD}\"\nif [ -f \"$target\" ]; then\n  target=\"$(dirname \"$target\")\"\nfi\nopen -a Terminal \"$target\"\n"
+  },
+  "windows": {
+    "type": "registry-context-menu",
+    "scope": "DirectoryBackground",
+    "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -Command \"Start-Process wt.exe -ArgumentList \\\"-d\\\",\\\"%V\\\"\""
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "git-init",
+  "name": "Initialize Git Repository",
+  "description": "Run git init in the selected folder.",
+  "platforms": [
+    "macos",
+    "windows"
+  ],
+  "category": "Git",
+  "requires": {
+    "macos": [
+      "command:git"
+    ],
+    "windows": [
+      "command:git"
+    ]
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "Initialize Git Repository",
+    "script": "target=\"${1:-$PWD}\"\nif [ -f \"$target\" ]; then\n  target=\"$(dirname \"$target\")\"\nfi\ngit -C \"$target\" init\n"
+  },
+  "windows": {
+    "type": "registry-context-menu",
+    "scope": "DirectoryBackground",
+    "command": "cmd.exe /c git -C \"%V\" init"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "toggle-file-extensions-windows",
+  "name": "Toggle File Extensions",
+  "description": "Toggle file extensions in Explorer.",
+  "platforms": [
+    "windows"
+  ],
+  "category": "Windows",
+  "requires": {
+    "windows": []
+  },
+  "windows": {
+    "type": "registry-context-menu",
+    "scope": "Desktop",
+    "command": "powershell.exe -NoProfile -Command \"$k='HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced'; $v=(Get-ItemProperty $k).HideFileExt; Set-ItemProperty $k HideFileExt ($(if($v -eq 0){1}else{0})); Stop-Process -Name explorer -Force; Start-Process explorer\""
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "toggle-file-extensions-macos",
+  "name": "Toggle File Extensions",
+  "description": "Toggle file extensions in Finder.",
+  "platforms": [
+    "macos"
+  ],
+  "category": "macOS",
+  "requires": {
+    "macos": []
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "Toggle File Extensions",
+    "script": "current=\"$(defaults read NSGlobalDomain AppleShowAllExtensions 2>/dev/null || printf false)\"; if [ \"$current\" = \"true\" ] || [ \"$current\" = \"1\" ]; then defaults write NSGlobalDomain AppleShowAllExtensions -bool false; else defaults write NSGlobalDomain AppleShowAllExtensions -bool true; fi; killall Finder\n"
+  }
+}

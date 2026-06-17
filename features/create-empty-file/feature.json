@@ -1,0 +1,24 @@
+{
+  "id": "create-empty-file",
+  "name": "Create Empty File",
+  "description": "Create an empty text file.",
+  "platforms": [
+    "macos",
+    "windows"
+  ],
+  "category": "Files",
+  "requires": {
+    "macos": [],
+    "windows": []
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "Create Empty File",
+    "script": "target=\"${1:-$PWD}\"\nif [ -f \"$target\" ]; then\n  target=\"$(dirname \"$target\")\"\nfi\nfile=\"$target/untitled.txt\"; i=1; while [ -e \"$file\" ]; do file=\"$target/untitled-$i.txt\"; i=$((i+1)); done; : >\"$file\"\n"
+  },
+  "windows": {
+    "type": "registry-context-menu",
+    "scope": "DirectoryBackground",
+    "command": "powershell.exe -NoProfile -Command \"$p=\\\"%V\\untitled.txt\\\"; $i=1; while(Test-Path $p){$p=\\\"%V\\untitled-$i.txt\\\"; $i++}; New-Item -ItemType File -Path $p\""
+  }
+}

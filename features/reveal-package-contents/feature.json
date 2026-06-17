@@ -1,0 +1,17 @@
+{
+  "id": "reveal-package-contents",
+  "name": "Reveal Package Contents",
+  "description": "Open package contents for selected bundles.",
+  "platforms": [
+    "macos"
+  ],
+  "category": "macOS",
+  "requires": {
+    "macos": []
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "Reveal Package Contents",
+    "script": "for item in \"$@\"; do open \"$item/Contents\"; done\n"
+  }
+}

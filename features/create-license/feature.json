@@ -1,0 +1,24 @@
+{
+  "id": "create-license",
+  "name": "Create LICENSE",
+  "description": "Create a minimal MIT LICENSE.",
+  "platforms": [
+    "macos",
+    "windows"
+  ],
+  "category": "Developer",
+  "requires": {
+    "macos": [],
+    "windows": []
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "Create LICENSE",
+    "script": "target=\"${1:-$PWD}\"\nif [ -f \"$target\" ]; then\n  target=\"$(dirname \"$target\")\"\nfi\nprintf \"MIT License\\n\\nCopyright (c) %s\\n\" \"$(date +%Y)\" >\"$target/LICENSE\"\n"
+  },
+  "windows": {
+    "type": "registry-context-menu",
+    "scope": "DirectoryBackground",
+    "command": "powershell.exe -NoProfile -Command \"Set-Content -Path \\\"%V\\LICENSE\\\" -Value \\\"MIT License`n`nCopyright (c) $((Get-Date).Year)\\\"\""
+  }
+}

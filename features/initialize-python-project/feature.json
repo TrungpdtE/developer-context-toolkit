@@ -1,0 +1,24 @@
+{
+  "id": "initialize-python-project",
+  "name": "Initialize Python Project",
+  "description": "Create a Python project skeleton.",
+  "platforms": [
+    "macos",
+    "windows"
+  ],
+  "category": "Developer",
+  "requires": {
+    "macos": [],
+    "windows": []
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "Initialize Python Project",
+    "script": "target=\"${1:-$PWD}\"\nif [ -f \"$target\" ]; then\n  target=\"$(dirname \"$target\")\"\nfi\nmkdir -p \"$target/src\" \"$target/tests\"; : >\"$target/src/__init__.py\"; printf \"[project]\\nname = \\\"app\\\"\\nversion = \\\"0.1.0\\\"\\n\" >\"$target/pyproject.toml\"\n"
+  },
+  "windows": {
+    "type": "registry-context-menu",
+    "scope": "DirectoryBackground",
+    "command": "powershell.exe -NoProfile -Command \"New-Item -ItemType Directory -Force -Path \\\"%V\\src\\\",\\\"%V\\tests\\\"; New-Item -ItemType File -Force -Path \\\"%V\\src\\__init__.py\\\"; Set-Content -Path \\\"%V\\pyproject.toml\\\" -Value \\\"[project]`nname = \\\\\\\"app\\\\\\\"`nversion = \\\\\\\"0.1.0\\\\\\\"\\\"\""
+  }
+}

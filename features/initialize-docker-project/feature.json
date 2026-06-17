@@ -1,0 +1,24 @@
+{
+  "id": "initialize-docker-project",
+  "name": "Initialize Docker Project",
+  "description": "Create Dockerfile, compose file, and .dockerignore.",
+  "platforms": [
+    "macos",
+    "windows"
+  ],
+  "category": "Docker",
+  "requires": {
+    "macos": [],
+    "windows": []
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "Initialize Docker Project",
+    "script": "target=\"${1:-$PWD}\"\nif [ -f \"$target\" ]; then\n  target=\"$(dirname \"$target\")\"\nfi\nprintf \"FROM alpine:latest\\nWORKDIR /app\\nCMD [\\\"sh\\\"]\\n\" >\"$target/Dockerfile\"; printf \"services:\\n  app:\\n    build: .\\n\" >\"$target/docker-compose.yml\"; printf \".git\\nnode_modules\\n.venv\\n\" >\"$target/.dockerignore\"\n"
+  },
+  "windows": {
+    "type": "registry-context-menu",
+    "scope": "DirectoryBackground",
+    "command": "powershell.exe -NoProfile -Command \"Set-Content -Path \\\"%V\\Dockerfile\\\" -Value \\\"FROM alpine:latest`nWORKDIR /app`nCMD [\\\\\\\"sh\\\\\\\"]\\\"; Set-Content -Path \\\"%V\\docker-compose.yml\\\" -Value \\\"services:`n  app:`n    build: .\\\"\""
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "open-cursor",
+  "name": "Open Cursor Here",
+  "description": "Open the selected folder in Cursor.",
+  "platforms": [
+    "macos",
+    "windows"
+  ],
+  "category": "Developer",
+  "requires": {
+    "macos": [
+      "app:Cursor"
+    ],
+    "windows": [
+      "command:cursor"
+    ]
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "Open Cursor Here",
+    "script": "target=\"${1:-$PWD}\"\nif [ -f \"$target\" ]; then\n  target=\"$(dirname \"$target\")\"\nfi\nopen -a Cursor \"$target\"\n"
+  },
+  "windows": {
+    "type": "registry-context-menu",
+    "scope": "DirectoryBackground",
+    "command": "cmd.exe /c cursor \"%V\""
+  }
+}

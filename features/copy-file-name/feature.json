@@ -1,0 +1,24 @@
+{
+  "id": "copy-file-name",
+  "name": "Copy File Name",
+  "description": "Copy selected file or folder names.",
+  "platforms": [
+    "macos",
+    "windows"
+  ],
+  "category": "Clipboard",
+  "requires": {
+    "macos": [],
+    "windows": []
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "Copy File Name",
+    "script": "for item in \"$@\"; do basename \"$item\"; done | pbcopy\n"
+  },
+  "windows": {
+    "type": "registry-context-menu",
+    "scope": "DirectoryBackground",
+    "command": "powershell.exe -NoProfile -Command \"Set-Clipboard -Value ([IO.Path]::GetFileName(\\\"%V\\\"))\""
+  }
+}

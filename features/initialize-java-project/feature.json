@@ -1,0 +1,24 @@
+{
+  "id": "initialize-java-project",
+  "name": "Initialize Java Project",
+  "description": "Create a Java source skeleton.",
+  "platforms": [
+    "macos",
+    "windows"
+  ],
+  "category": "Developer",
+  "requires": {
+    "macos": [],
+    "windows": []
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "Initialize Java Project",
+    "script": "target=\"${1:-$PWD}\"\nif [ -f \"$target\" ]; then\n  target=\"$(dirname \"$target\")\"\nfi\nmkdir -p \"$target/src/main/java\" \"$target/src/test/java\"; printf \"public class Main { public static void main(String[] args) { System.out.println(\\\"Hello\\\"); } }\\n\" >\"$target/src/main/java/Main.java\"\n"
+  },
+  "windows": {
+    "type": "registry-context-menu",
+    "scope": "DirectoryBackground",
+    "command": "powershell.exe -NoProfile -Command \"New-Item -ItemType Directory -Force -Path \\\"%V\\src\\main\\java\\\",\\\"%V\\src\\test\\java\\\"; Set-Content -Path \\\"%V\\src\\main\\java\\Main.java\\\" -Value \\\"public class Main { public static void main(String[] args) { System.out.println(\\\\\\\"Hello\\\\\\\"); } }\\\"\""
+  }
+}

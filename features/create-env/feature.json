@@ -1,0 +1,24 @@
+{
+  "id": "create-env",
+  "name": "Create .env",
+  "description": "Create an empty .env file.",
+  "platforms": [
+    "macos",
+    "windows"
+  ],
+  "category": "Developer",
+  "requires": {
+    "macos": [],
+    "windows": []
+  },
+  "macos": {
+    "type": "automator-workflow",
+    "service_name": "Create .env",
+    "script": "target=\"${1:-$PWD}\"\nif [ -f \"$target\" ]; then\n  target=\"$(dirname \"$target\")\"\nfi\n: >\"$target/.env\"\n"
+  },
+  "windows": {
+    "type": "registry-context-menu",
+    "scope": "DirectoryBackground",
+    "command": "powershell.exe -NoProfile -Command \"New-Item -Path \\\"%V\\.env\\\" -ItemType File -Force\""
+  }
+}

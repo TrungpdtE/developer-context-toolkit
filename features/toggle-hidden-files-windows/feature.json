@@ -1,0 +1,17 @@
+{
+  "id": "toggle-hidden-files-windows",
+  "name": "Toggle Hidden Files",
+  "description": "Toggle hidden file visibility in Explorer.",
+  "platforms": [
+    "windows"
+  ],
+  "category": "Windows",
+  "requires": {
+    "windows": []
+  },
+  "windows": {
+    "type": "registry-context-menu",
+    "scope": "Desktop",
+    "command": "powershell.exe -NoProfile -Command \"$k='HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced'; $v=(Get-ItemProperty $k).Hidden; Set-ItemProperty $k Hidden ($(if($v -eq 1){2}else{1})); Stop-Process -Name explorer -Force; Start-Process explorer\""
+  }
+}
